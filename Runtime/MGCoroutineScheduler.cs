@@ -97,13 +97,7 @@ namespace MGBF.MGRT
             for (int i = _activeTasks.Count - 1; i >= 0; i--)
             {
                 MGCoroutineTask task = _activeTasks[i];
-                _activeTasks.RemoveAt(i);
-
-                if (_suspendTasks.Contains(task))
-                {
-                    _suspendTasks.Remove(task);
-                }
-                while (task.MoveNext()) ;
+                MGFastForwardCoroutine(new MGCoroutine(task));
             }
         }
         // ¹ÒÆðÐ­³Ì
